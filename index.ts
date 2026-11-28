@@ -1,6 +1,7 @@
 export * from './ui/badge/badge.component';
 export * from './ui/brand/brand.component';
 export * from './ui/button/button.component';
+export * from './ui/card/card.component';
 export * from './ui/carousel/carousel.component';
 export * from './ui/carousel/carousel.model';
 export * from './ui/date-range-slider/date-range-slider.component';
