@@ -1,0 +1,75 @@
+@use "variables" as *;
+
+:host {
+  display: block;
+}
+
+.kmd-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: color("text-main");
+  background: color("panel-bg-solid");
+  border: 1px solid color("line");
+  border-radius: radius("sm");
+  transition: background transition("fast"), border-color transition("fast"), box-shadow transition("fast");
+
+  &--inset {
+    background: color("panel-inset");
+  }
+
+  &--glass {
+    @include glass-panel(false);
+    border-radius: radius("card");
+  }
+
+  &--pad-none {
+    padding: 0;
+  }
+
+  &--pad-sm {
+    padding: spacing("xs") spacing("sm");
+  }
+
+  &--pad-md {
+    padding: spacing("md");
+  }
+
+  &--pad-lg {
+    padding: spacing("lg");
+  }
+
+  &--interactive {
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: color("surface-muted");
+      border-color: color("line-strong");
+    }
+
+    &:focus-visible {
+      outline: 2px solid color("accent");
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &--highlighted {
+    border-color: #facc15;
+    box-shadow: inset 3px 0 0 #facc15;
+    background: color("surface-muted");
+  }
+
+  &--selected {
+    border-color: color("link-color");
+    box-shadow: inset 3px 0 0 color("link-color");
+    background: color("surface-muted");
+  }
+}

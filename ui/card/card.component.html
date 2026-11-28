@@ -1,0 +1,41 @@
+@if (interactive()) {
+  <button
+    type="button"
+    class="kmd-card kmd-card--interactive"
+    [class.kmd-card--inset]="variant() === 'inset'"
+    [class.kmd-card--glass]="variant() === 'glass'"
+    [class.kmd-card--pad-none]="padding() === 'none'"
+    [class.kmd-card--pad-sm]="padding() === 'sm'"
+    [class.kmd-card--pad-md]="padding() === 'md'"
+    [class.kmd-card--pad-lg]="padding() === 'lg'"
+    [class.kmd-card--selected]="selected()"
+    [class.kmd-card--highlighted]="highlighted()"
+    [disabled]="disabled()"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-pressed]="selected()"
+    (click)="onClick($event)"
+    (mouseenter)="onHover(true)"
+    (mouseleave)="onHover(false)"
+    (focus)="onHover(true)"
+    (blur)="onHover(false)">
+    <ng-container [ngTemplateOutlet]="content" />
+  </button>
+} @else {
+  <article
+    class="kmd-card"
+    [class.kmd-card--inset]="variant() === 'inset'"
+    [class.kmd-card--glass]="variant() === 'glass'"
+    [class.kmd-card--pad-none]="padding() === 'none'"
+    [class.kmd-card--pad-sm]="padding() === 'sm'"
+    [class.kmd-card--pad-md]="padding() === 'md'"
+    [class.kmd-card--pad-lg]="padding() === 'lg'"
+    [class.kmd-card--selected]="selected()"
+    [class.kmd-card--highlighted]="highlighted()"
+    [attr.aria-label]="ariaLabel()">
+    <ng-container [ngTemplateOutlet]="content" />
+  </article>
+}
+
+<ng-template #content>
+  <ng-content />
+</ng-template>
