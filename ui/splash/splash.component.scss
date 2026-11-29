@@ -48,38 +48,32 @@
   &__stroke {
     fill: none;
     stroke: #ffffff;
-    stroke-width: 21;
+    stroke-width: 15;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
+    opacity: 0;
 
     &--k1 {
-      animation: kmd-write-stroke 0.38s cubic-bezier(0.35, 0.05, 0.25, 1) 0.15s forwards;
+      animation: kmd-write-stroke 0.36s cubic-bezier(0.35, 0.05, 0.25, 1) 0.15s forwards;
     }
 
     &--k2 {
+      stroke-width: 16;
       animation: kmd-write-stroke 0.26s cubic-bezier(0.35, 0.05, 0.25, 1) 0.51s forwards;
     }
 
-    &--m1 {
-      animation: kmd-write-stroke 0.24s cubic-bezier(0.35, 0.05, 0.25, 1) 0.75s forwards;
-    }
-
-    &--m2 {
-      animation: kmd-write-stroke 0.20s cubic-bezier(0.35, 0.05, 0.25, 1) 0.97s forwards;
-    }
-
-    &--m3 {
-      animation: kmd-write-stroke 0.22s cubic-bezier(0.35, 0.05, 0.25, 1) 1.15s forwards;
+    &--m {
+      animation: kmd-write-stroke 0.60s cubic-bezier(0.32, 0.05, 0.25, 1) 0.81s forwards;
     }
 
     &--d1 {
-      animation: kmd-write-stroke 0.30s cubic-bezier(0.35, 0.05, 0.25, 1) 1.35s forwards;
+      animation: kmd-write-stroke 0.30s cubic-bezier(0.35, 0.05, 0.25, 1) 1.45s forwards;
     }
 
     &--d2 {
-      animation: kmd-write-stroke 0.22s cubic-bezier(0.35, 0.05, 0.25, 1) 1.63s forwards;
+      animation: kmd-write-stroke 0.24s cubic-bezier(0.35, 0.05, 0.25, 1) 1.75s forwards;
     }
   }
 
@@ -88,7 +82,7 @@
     transform-origin: center;
     opacity: 0;
     transform: scale(0);
-    animation: kmd-splash-reveal 0.22s cubic-bezier(0.22, 1.35, 0.36, 1) 1.92s forwards;
+    animation: kmd-splash-reveal 0.22s cubic-bezier(0.22, 1.35, 0.36, 1) 2.07s forwards;
   }
 
   &__track {
@@ -131,10 +125,12 @@
 }
 
 @keyframes kmd-write-stroke {
-  from {
+  0% {
+    opacity: 1;
     stroke-dashoffset: 1;
   }
-  to {
+  100% {
+    opacity: 1;
     stroke-dashoffset: 0;
   }
 }
@@ -176,6 +172,7 @@
 
   .splash__stroke {
     animation: none;
+    opacity: 1;
     stroke-dashoffset: 0;
   }
 
