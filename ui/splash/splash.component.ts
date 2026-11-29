@@ -5,7 +5,8 @@ import {
   Input,
   OnDestroy,
   Output,
-  inject
+  inject,
+  signal
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SplashService } from './splash.service';
@@ -40,8 +41,16 @@ export class SplashComponent implements AfterViewInit, OnDestroy {
   @Input() error?: boolean;
   @Output() revealed = new EventEmitter<void>();
 
+  private static readonly HOLD_AFTER_REVEAL_MS = 550;
+  private static readonly LOGO_FADE_MS = 360;
+
+  readonly animationCycle = signal(0);
+  readonly logoFading = signal(false);
+
   private emitted = false;
   private fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+  private holdTimer: ReturnType<typeof setTimeout> | null = null;
+  private restartTimer: ReturnType<typeof setTimeout> | null = null;
 
   get isIndeterminate(): boolean {
     if (this.indeterminate !== undefined) return this.indeterminate;
@@ -78,17 +87,37 @@ export class SplashComponent implements AfterViewInit, OnDestroy {
 
   onRevealAnimationEnd(event: AnimationEvent) {
     if (!event.animationName.endsWith('kmd-splash-reveal')) return;
-    this.emitRevealed();
+    if (this.holdTimer !== null) clearTimeout(this.holdTimer);
+    this.holdTimer = setTimeout(() => {
+      this.holdTimer = null;
+      this.emitRevealed();
+      if (!this.isVisible || this.isFading) return;
+
+      this.logoFading.set(true);
+      if (this.restartTimer !== null) clearTimeout(this.restartTimer);
+      this.restartTimer = setTimeout(() => {
+        this.restartTimer = null;
+        if (!this.isVisible || this.isFading) return;
+        this.logoFading.set(false);
+        this.animationCycle.update((c) => c + 1);
+      }, SplashComponent.LOGO_FADE_MS);
+    }, SplashComponent.HOLD_AFTER_REVEAL_MS);
   }
 
   ngOnDestroy() {
     if (this.fallbackTimer !== null) clearTimeout(this.fallbackTimer);
+    if (this.holdTimer !== null) clearTimeout(this.holdTimer);
+    if (this.restartTimer !== null) clearTimeout(this.restartTimer);
   }
 
   private emitRevealed() {
     if (this.emitted) return;
     this.emitted = true;
-    this.splashService?.revealed.set(true);
+    if (this.fallbackTimer !== null) {
+      clearTimeout(this.fallbackTimer);
+      this.fallbackTimer = null;
+    }
+    this.splashService?.markRevealed();
     this.revealed.emit();
   }
 }

@@ -8,12 +8,14 @@
     [attr.aria-label]="currentStatus">
     <div class="splash__inner">
       <div class="splash__mark" aria-hidden="true">
-        <svg
-          class="splash__logo"
-          [class.splash__logo--dark]="theme.isDark()"
-          viewBox="0 0 319 128"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg">
+        @for (cycle of [animationCycle()]; track cycle) {
+          <svg
+            class="splash__logo"
+            [class.splash__logo--dark]="theme.isDark()"
+            [class.splash__logo--fading]="logoFading()"
+            viewBox="0 0 319 128"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
           <defs>
             <mask id="kmd-splash-mask-k" maskUnits="userSpaceOnUse">
               <path class="splash__stroke splash__stroke--k1" pathLength="1" d="M 4 96 C 20 82, 44 54, 46 25 C 47 8, 36 5, 29 5 C 19 6, 16.5 16, 16.5 30 L 16.5 126" />
@@ -47,7 +49,8 @@
             d="M309.768 128.002C307.379 128.002 305.331 127.149 303.624 125.442C301.917 123.65 301.064 121.56 301.064 119.17C301.064 116.781 301.917 114.733 303.624 113.026C305.331 111.32 307.379 110.466 309.768 110.466C312.157 110.466 314.205 111.32 315.912 113.026C317.704 114.733 318.6 116.781 318.6 119.17C318.6 121.56 317.704 123.65 315.912 125.442C314.205 127.149 312.157 128.002 309.768 128.002Z"
             fill="#D37400"
             (animationend)="onRevealAnimationEnd($event)" />
-        </svg>
+          </svg>
+        }
       </div>
 
       <div class="splash__track" aria-hidden="true">

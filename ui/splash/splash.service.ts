@@ -23,8 +23,17 @@ export class SplashService {
   readonly revealed = signal(false);
 
   private fadeTimer: ReturnType<typeof setTimeout> | null = null;
+  private pendingFinish: number | null = null;
 
   show() {
+    if (this.fadeTimer !== null) {
+      clearTimeout(this.fadeTimer);
+      this.fadeTimer = null;
+    }
+    this.pendingFinish = null;
+    if (!this.visible()) {
+      this.revealed.set(false);
+    }
     this.fading.set(false);
     this.visible.set(true);
   }
@@ -47,8 +56,23 @@ export class SplashService {
     }
   }
 
+  markRevealed() {
+    if (this.revealed()) return;
+    this.revealed.set(true);
+    if (this.pendingFinish !== null) {
+      const fadeMs = this.pendingFinish;
+      this.pendingFinish = null;
+      this.finish(fadeMs);
+    }
+  }
+
   finish(fadeMs = 620) {
     if (!this.visible() || this.fading()) return;
+    if (!this.revealed()) {
+      this.pendingFinish = fadeMs;
+      return;
+    }
+    this.pendingFinish = null;
     this.fading.set(true);
     if (this.fadeTimer !== null) clearTimeout(this.fadeTimer);
     this.fadeTimer = setTimeout(() => {

@@ -39,9 +39,15 @@
     height: auto;
     color: #000000;
     overflow: visible;
+    opacity: 1;
+    transition: opacity 0.36s ease;
 
     &--dark {
       color: #ffffff;
+    }
+
+    &--fading {
+      opacity: 0;
     }
   }
 
@@ -167,6 +173,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .splash {
+    transition-duration: 0.01ms;
+  }
+
+  .splash__logo {
     transition-duration: 0.01ms;
   }
 
