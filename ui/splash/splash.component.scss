@@ -37,8 +37,58 @@
     display: block;
     width: 100%;
     height: auto;
-    clip-path: inset(0 100% 0 0);
-    animation: kmd-splash-reveal 1.45s cubic-bezier(0.5, 0.05, 0.35, 1) 0.15s forwards;
+    color: #000000;
+    overflow: visible;
+    opacity: 1;
+    transition: opacity 0.36s ease;
+
+    &--dark {
+      color: #ffffff;
+    }
+
+    &--fading {
+      opacity: 0;
+    }
+  }
+
+  &__stroke {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+
+    &--k1 {
+      animation: kmd-write-stroke 0.36s cubic-bezier(0.35, 0.05, 0.25, 1) 0.15s forwards;
+    }
+
+    &--k2 {
+      stroke-width: 16;
+      animation: kmd-write-stroke 0.26s cubic-bezier(0.35, 0.05, 0.25, 1) 0.51s forwards;
+    }
+
+    &--m {
+      animation: kmd-write-stroke 0.60s cubic-bezier(0.32, 0.05, 0.25, 1) 0.81s forwards;
+    }
+
+    &--d1 {
+      animation: kmd-write-stroke 0.30s cubic-bezier(0.35, 0.05, 0.25, 1) 1.45s forwards;
+    }
+
+    &--d2 {
+      animation: kmd-write-stroke 0.24s cubic-bezier(0.35, 0.05, 0.25, 1) 1.75s forwards;
+    }
+  }
+
+  &__dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    transform: scale(0);
+    animation: kmd-splash-reveal 0.22s cubic-bezier(0.22, 1.35, 0.36, 1) 2.07s forwards;
   }
 
   &__track {
@@ -80,12 +130,29 @@
   }
 }
 
-@keyframes kmd-splash-reveal {
-  from {
-    clip-path: inset(0 100% 0 0);
+@keyframes kmd-write-stroke {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1;
   }
-  to {
-    clip-path: inset(0 0 0 0);
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes kmd-splash-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -110,8 +177,19 @@
   }
 
   .splash__logo {
+    transition-duration: 0.01ms;
+  }
+
+  .splash__stroke {
     animation: none;
-    clip-path: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .splash__dot {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 
   .splash__fill {
