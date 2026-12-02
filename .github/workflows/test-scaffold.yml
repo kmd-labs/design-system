@@ -63,3 +63,10 @@ jobs:
         working-directory: /tmp/scaffold-test/test-${{ matrix.name }}
         run: |
           docker build -t "test-${{ matrix.name }}:ci" .
+
+      - name: Test Dev Container image build
+        if: matrix.docker
+        working-directory: /tmp/scaffold-test/test-${{ matrix.name }}
+        run: |
+          docker build -f .devcontainer/Dockerfile -t "test-${{ matrix.name }}-dev:ci" .
+          docker run --rm "test-${{ matrix.name }}-dev:ci" bash -lc 'gh --version && claude --version'

@@ -30,6 +30,7 @@ const toTitle = slug =>
 
 let withDocker = process.argv.includes('--docker');
 let withGlobe = process.argv.includes('--globe');
+const withClaude = !process.argv.includes('--no-claude');
 let isPrivate = !process.argv.includes('--public');
 let appDescription = '';
 const descFlagIdx = process.argv.findIndex(a => a === '--description' || a === '-d');
@@ -106,7 +107,7 @@ if (process.stdin.isTTY && !process.argv.includes('--yes') && !process.argv.incl
   }
 } else if (!appSlug) {
   console.error(
-    '\nUsage: npx github:kmd-labs/design-system [app-name] [--description "..."] [--private|--public] [--docker] [--globe] [--yes] [--no-github]\n'
+    '\nUsage: npx github:kmd-labs/design-system [app-name] [--description "..."] [--private|--public] [--docker] [--no-claude] [--globe] [--yes] [--no-github]\n'
   );
   process.exit(1);
 }
@@ -138,7 +139,7 @@ const files = [
   ...createAppFiles({ appSlug, appTitle, appDescription, withGlobe }),
   ...createWorkflowFiles({ appSlug, appTitle, isPrivate }),
   ...(withGlobe ? createGlobeFiles() : []),
-  ...(withDocker ? createDockerFiles({ appSlug, appTitle }) : [])
+  ...(withDocker ? createDockerFiles({ appSlug, appTitle, withClaude }) : [])
 ];
 
 for (const [relPath, content] of files) {
