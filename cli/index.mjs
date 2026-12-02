@@ -107,7 +107,7 @@ if (process.stdin.isTTY && !process.argv.includes('--yes') && !process.argv.incl
   }
 } else if (!appSlug) {
   console.error(
-    '\nUsage: npx github:kmd-labs/design-system [app-name] [--description "..."] [--private|--public] [--docker] [--no-claude] [--globe] [--yes] [--no-github]\n'
+    '\nUsage: npx github:kmd-labs/design-system [app-name] [--description "..."] [--private|--public] [--docker] [--no-claude] [--no-skills] [--globe] [--yes] [--no-github]\n'
   );
   process.exit(1);
 }
@@ -148,6 +148,7 @@ for (const [relPath, content] of files) {
 
 // 3. Initialize git repository, link kmd-labs/design-system submodule, and apply GitHub branch protection
 const skipGithub = process.argv.includes('--no-github');
+const skipSkills = process.argv.includes('--no-skills');
 try {
   execSync('git init -b main', { cwd: targetDir, stdio: 'inherit' });
   execSync(
@@ -171,6 +172,15 @@ try {
     }
   } catch (ogErr) {
     console.warn('⚠️ Could not generate dynamic og-image automatically:', ogErr.message);
+  }
+  if (!skipSkills) {
+    try {
+      execSync('node src/design-system/cli/skills.mjs', { cwd: targetDir, stdio: 'inherit' });
+    } catch (skillsErr) {
+      console.warn(
+        `⚠️ Could not sync AI skills automatically: ${skillsErr.message}. Run "npm run sync:skills" later.`
+      );
+    }
   }
   try {
     execSync('npm install --package-lock-only --legacy-peer-deps --ignore-scripts', {

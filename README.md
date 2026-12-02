@@ -15,7 +15,7 @@ npx github:kmd-labs/design-system
 Or pass your project name and optional flags directly:
 
 ```bash
-npx github:kmd-labs/design-system <your-app-name> [--description "..."] [--private|--public] [--globe] [--docker] [--no-claude] [--yes] [--no-github]
+npx github:kmd-labs/design-system <your-app-name> [--description "..."] [--private|--public] [--globe] [--docker] [--no-claude] [--no-skills] [--yes] [--no-github]
 ```
 
 Running the bare command (or passing `--yes` without feature flags) scaffolds a **barebones** visualization app with a **private** GitHub repository by default. In interactive mode, the CLI also asks for an optional description, repository visibility, and whether to include the optional extras below:
@@ -26,8 +26,9 @@ Running the bare command (or passing `--yes` without feature flags) scaffolds a 
 | `--private` | `true` | Creates the GitHub repository as **private** and skips GitHub Pages enablement. `.github/workflows/deploy.yml` is still included and will automatically start deploying once the repo is made public. |
 | `--public` | `false` | Creates the GitHub repository as **public** and enables GitHub Pages (`GitHub Actions`) immediately. |
 | `--globe` | `false` | Adds `three` / `@types/three` and scaffolds a fullscreen `GlobeComponent` (`OrbitControls` with 1:1 cursor tracking and live theme reactivity) inside `.stage`. |
-| `--docker` | `false` | Adds a multi-stage production `Dockerfile` (Nginx SPA), `nginx.conf`, `.dockerignore`, and `.devcontainer/` configuration pre-installing GitHub CLI (`gh`), Claude Code, and the `code-review` + `ponytail` plugins (with a persistent `~/.claude` volume mount, controlled by the `INSTALL_CLAUDE` build arg). |
-| `--no-claude` | `false` | Skips Claude Code & plugins in `.devcontainer/` when used with `--docker` (sets `INSTALL_CLAUDE=false`). |
+| `--docker` | `false` | Adds a multi-stage production `Dockerfile` (Nginx SPA), `nginx.conf`, `.dockerignore`, and `.devcontainer/` configuration pre-installing GitHub CLI (`gh`), Claude Code, and the `code-review` plugin (with a persistent `~/.claude` volume mount, controlled by the `INSTALL_CLAUDE` build arg); `postCreateCommand` syncs provider-agnostic AI skills. |
+| `--no-claude` | `false` | Skips Claude Code & `code-review` plugin in `.devcontainer/` when used with `--docker` (sets `INSTALL_CLAUDE=false`). |
+| `--no-skills` | `false` | Skips syncing provider-agnostic AI skills at scaffold time. |
 | `--yes`, `-y` | `false` | Skips interactive prompts and accepts defaults. |
 | `--no-github` | `false` | Skips automatic GitHub repository creation and Pages setup. |
 
@@ -66,3 +67,18 @@ In `tsconfig.json`:
   "@kmd/design-system/*": ["./src/design-system/*"]
 }
 ```
+
+---
+
+## 3. AI Skills (`skills.json`) & Attributions
+
+KMD apps stay **AI-provider agnostic** across Antigravity, Claude Code, OpenCode, and other Agent Skills-compatible tools. The shared skill manifest lives in [`skills.json`](./skills.json) and is synced using `npx skills add ... --copy` (copying physical files rather than symlinks so it works identically on Windows, macOS, Linux, Dev Containers, and cloud sessions):
+
+```bash
+npm run sync:skills
+```
+
+### Third-Party Skill Attributions
+- [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance) — Apache-2.0 License
+- [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) — MIT License
+

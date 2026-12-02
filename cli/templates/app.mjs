@@ -21,7 +21,8 @@ export function createAppFiles({ appSlug, appTitle, appDescription = '', withGlo
             'build:og':
               '[ -d src/design-system/node_modules ] || npm ci --prefix src/design-system --silent; node src/design-system/cli/og.mjs',
             watch: 'ng build --watch --configuration development',
-            'setup:github': 'node scripts/setup-github.mjs'
+            'setup:github': 'node scripts/setup-github.mjs',
+            'sync:skills': 'node src/design-system/cli/skills.mjs'
           },
           kmd: {
             og: {

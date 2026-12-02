@@ -6,10 +6,12 @@
   "bin": {
     "design-system": "./cli/index.mjs",
     "create-kmd-app": "./cli/index.mjs",
-    "kmd-og": "./cli/og.mjs"
+    "kmd-og": "./cli/og.mjs",
+    "kmd-skills": "./cli/skills.mjs"
   },
   "scripts": {
-    "test": "node --test cli/og.test.mjs cli/templates/docker.test.mjs"
+    "test": "node --test cli/og.test.mjs cli/templates/docker.test.mjs cli/skills.test.mjs",
+    "sync:skills": "node cli/skills.mjs"
   },
   "files": [
     "_variables.scss",
@@ -20,6 +22,7 @@
     "services",
     "utils",
     "cli",
+    "skills.json",
     "AGENTS.md",
     "CLAUDE.md",
     "README.md",

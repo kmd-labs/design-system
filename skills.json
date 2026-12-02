@@ -1,0 +1,15 @@
+{
+  "agents": ["antigravity", "claude-code", "opencode"],
+  "skills": [
+    {
+      "source": "GoogleChrome/modern-web-guidance",
+      "skill": "modern-web-guidance",
+      "license": "Apache-2.0"
+    },
+    {
+      "source": "DietrichGebert/ponytail",
+      "skill": "ponytail",
+      "license": "MIT"
+    }
+  ]
+}

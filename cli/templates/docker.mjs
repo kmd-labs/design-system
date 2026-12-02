@@ -88,9 +88,7 @@ ARG INSTALL_CLAUDE=true
 RUN if [ "$INSTALL_CLAUDE" = "true" ]; then \\
       curl -fsSL https://claude.ai/install.sh | bash \\
       && (claude plugin marketplace add anthropics/claude-plugins-official || true) \\
-      && claude plugin install code-review@claude-plugins-official \\
-      && claude plugin marketplace add DietrichGebert/ponytail \\
-      && claude plugin install ponytail@ponytail; \\
+      && claude plugin install code-review@claude-plugins-official; \\
     fi
 
 WORKDIR /workspace
@@ -123,7 +121,7 @@ CMD ["/bin/bash"]
           forwardPorts: [4200, 9876],
           remoteUser: 'node',
           postCreateCommand:
-            'git submodule update --init --recursive 2>/dev/null || true; [ -f package.json ] && npm install --legacy-peer-deps || true'
+            'git submodule update --init --recursive 2>/dev/null || true; [ -f package.json ] && npm install --legacy-peer-deps || true; [ -f src/design-system/cli/skills.mjs ] && node src/design-system/cli/skills.mjs || true'
         },
         null,
         2

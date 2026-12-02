@@ -24,12 +24,12 @@ test('createDockerFiles returns expected files with Claude Code, plugins, and gh
   assert.ok(devDockerfile.includes('ENV PATH="/home/node/.local/bin:${PATH}"'));
   assert.ok(devDockerfile.includes('https://claude.ai/install.sh'));
   assert.ok(devDockerfile.includes('code-review@claude-plugins-official'));
-  assert.ok(devDockerfile.includes('DietrichGebert/ponytail'));
-  assert.ok(devDockerfile.includes('ponytail@ponytail'));
+  assert.equal(devDockerfile.includes('ponytail@ponytail'), false);
 
   const devcontainer = JSON.parse(files.get('.devcontainer/devcontainer.json'));
   assert.equal(devcontainer.name, 'Solar Wind (Dev Container)');
   assert.equal(devcontainer.build.args.INSTALL_CLAUDE, 'true');
+  assert.ok(devcontainer.postCreateCommand.includes('src/design-system/cli/skills.mjs'));
   assert.deepEqual(devcontainer.mounts, [
     'source=claude-config-${localWorkspaceFolderBasename},target=/home/node/.claude,type=volume',
   ]);
