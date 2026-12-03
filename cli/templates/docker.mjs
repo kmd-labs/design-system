@@ -1,7 +1,12 @@
+import { DEFAULT_AGENT, agentDockerBlock, agentMounts, resolveAgent } from './agents.mjs';
+
 /**
  * Generates optional `--docker` production Nginx SPA Dockerfile and VS Code Dev Container files.
+ * `agent` picks the AI coding agent (and its plugins) pre-installed in the Dev Container.
  */
-export function createDockerFiles({ appSlug, appTitle, withClaude = true }) {
+export function createDockerFiles({ appSlug, appTitle, agent = DEFAULT_AGENT }) {
+  agent = resolveAgent(agent);
+  const mounts = agentMounts(agent);
   return [
     [
       '.dockerignore',
@@ -84,12 +89,7 @@ RUN npm install -g @angular/cli
 USER node
 ENV PATH="/home/node/.local/bin:\${PATH}"
 
-ARG INSTALL_CLAUDE=true
-RUN if [ "$INSTALL_CLAUDE" = "true" ]; then \\
-      curl -fsSL https://claude.ai/install.sh | bash \\
-      && (claude plugin marketplace add anthropics/claude-plugins-official || true) \\
-      && claude plugin install code-review@claude-plugins-official; \\
-    fi
+${agentDockerBlock(agent)}
 
 WORKDIR /workspace
 EXPOSE 4200 9876
@@ -105,23 +105,17 @@ CMD ["/bin/bash"]
             dockerfile: 'Dockerfile',
             context: '..',
             args: {
-              INSTALL_CLAUDE: withClaude ? 'true' : 'false'
+              AI_AGENT: agent
             }
           },
           workspaceFolder: '/workspace',
           workspaceMount:
             'source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated',
-          ...(withClaude
-            ? {
-                mounts: [
-                  'source=claude-config-${localWorkspaceFolderBasename},target=/home/node/.claude,type=volume'
-                ]
-              }
-            : {}),
+          ...(mounts.length ? { mounts } : {}),
           forwardPorts: [4200, 9876],
           remoteUser: 'node',
           postCreateCommand:
-            'git submodule update --init --recursive 2>/dev/null || true; [ -f package.json ] && npm install --legacy-peer-deps || true; [ -f src/design-system/cli/skills.mjs ] && node src/design-system/cli/skills.mjs || true'
+            'git submodule update --init --recursive 2>/dev/null || true; [ -f package.json ] && npm install --legacy-peer-deps || true'
         },
         null,
         2
