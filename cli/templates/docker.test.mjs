@@ -44,17 +44,12 @@ test('createDockerFiles defaults to Claude Code with its plugins and gh', () => 
 
 test('every agent installs both plugins in the shared Dockerfile', () => {
   const devDockerfile = toFileMap(createDockerFiles({ appSlug: 'a', appTitle: 'A' })).get('.devcontainer/Dockerfile');
-  assert.ok(devDockerfile.includes('agy plugin install https://github.com/DietrichGebert/ponytail'));
-  assert.ok(devDockerfile.includes('agy plugin install https://github.com/GoogleChrome/modern-web-guidance'));
   assert.ok(devDockerfile.includes('opencode plugin add @dietrichgebert/ponytail'));
   assert.ok(devDockerfile.includes('/home/node/.config/opencode/skills/'));
 });
 
 test('the chosen agent sets the build arg and its own volumes', () => {
-  assert.equal(devcontainerFor('antigravity').build.args.AI_AGENT, 'antigravity');
-  assert.deepEqual(devcontainerFor('antigravity').mounts, [
-    'source=antigravity-config-${localWorkspaceFolderBasename},target=/home/node/.gemini,type=volume',
-  ]);
+  assert.equal(devcontainerFor('opencode').build.args.AI_AGENT, 'opencode');
   assert.equal(devcontainerFor('opencode').mounts.length, 2);
 
   const none = devcontainerFor('none');
@@ -63,7 +58,7 @@ test('the chosen agent sets the build arg and its own volumes', () => {
 });
 
 test('resolveAgent accepts known agents and rejects typos', () => {
-  assert.deepEqual(AGENT_NAMES, ['claude', 'antigravity', 'opencode', 'none']);
+  assert.deepEqual(AGENT_NAMES, ['claude', 'opencode', 'none']);
   assert.equal(resolveAgent(' Claude '), 'claude');
   assert.throws(() => resolveAgent('cluade'), /Unknown agent "cluade"/);
   assert.throws(() => createDockerFiles({ appSlug: 'a', appTitle: 'A', agent: 'gpt' }), /Unknown agent/);

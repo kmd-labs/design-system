@@ -27,16 +27,6 @@ export const AGENTS = {
     // Volume names are kept stable: `claude-config-*` is what existing Dev Containers already use.
     volumes: [['claude-config', '/home/node/.claude']]
   },
-  antigravity: {
-    label: 'Antigravity CLI',
-    install: [
-      'curl -fsSL https://antigravity.google/cli/install.sh | bash',
-      'agy plugin install https://github.com/DietrichGebert/ponytail',
-      'agy plugin install https://github.com/GoogleChrome/modern-web-guidance'
-    ],
-    version: 'agy --version',
-    volumes: [['antigravity-config', '/home/node/.gemini']]
-  },
   opencode: {
     label: 'OpenCode',
     install: [

@@ -29,10 +29,6 @@ jobs:
             flags: '--globe --docker --yes --no-github'
             docker: true
             agent: claude
-          - name: docker-antigravity
-            flags: '--docker --agent antigravity --yes --no-github'
-            docker: true
-            agent: antigravity
           - name: docker-opencode
             flags: '--docker --agent opencode --yes --no-github'
             docker: true
@@ -81,7 +77,6 @@ jobs:
           docker build -f .devcontainer/Dockerfile --build-arg AI_AGENT=${{ matrix.agent }} -t "test-${{ matrix.name }}-dev:ci" .
           case "${{ matrix.agent }}" in
             claude) CHECK='claude --version' ;;
-            antigravity) CHECK='agy --version' ;;
             opencode) CHECK='opencode --version && test -f ~/.config/opencode/skills/modern-web-guidance/SKILL.md' ;;
           esac
           docker run --rm "test-${{ matrix.name }}-dev:ci" bash -lc "gh --version && $CHECK"
