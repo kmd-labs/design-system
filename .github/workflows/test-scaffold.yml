@@ -29,10 +29,6 @@ jobs:
             flags: '--globe --docker --yes --no-github'
             docker: true
             agent: claude
-          - name: docker-opencode
-            flags: '--docker --agent opencode --yes --no-github'
-            docker: true
-            agent: opencode
 
     steps:
       - uses: actions/checkout@v4
@@ -77,6 +73,5 @@ jobs:
           docker build -f .devcontainer/Dockerfile --build-arg AI_AGENT=${{ matrix.agent }} -t "test-${{ matrix.name }}-dev:ci" .
           case "${{ matrix.agent }}" in
             claude) CHECK='claude --version' ;;
-            opencode) CHECK='opencode --version && test -f ~/.config/opencode/skills/modern-web-guidance/SKILL.md' ;;
           esac
           docker run --rm "test-${{ matrix.name }}-dev:ci" bash -lc "gh --version && $CHECK"

@@ -133,7 +133,7 @@ if (process.stdin.isTTY && !process.argv.includes('--yes') && !process.argv.incl
   }
 } else if (!appSlug) {
   console.error(
-    '\nUsage: npx github:kmd-labs/design-system [app-name] [--description "..."] [--private|--public] [--docker] [--agent claude|opencode|none] [--globe] [--yes] [--no-github]\n'
+    '\nUsage: npx github:kmd-labs/design-system [app-name] [--description "..."] [--private|--public] [--docker] [--agent claude|none] [--globe] [--yes] [--no-github]\n'
   );
   process.exit(1);
 }

@@ -15,7 +15,7 @@ npx github:kmd-labs/design-system
 Or pass your project name and optional flags directly:
 
 ```bash
-npx github:kmd-labs/design-system <your-app-name> [--description "..."] [--private|--public] [--globe] [--docker] [--agent claude|opencode|none] [--yes] [--no-github]
+npx github:kmd-labs/design-system <your-app-name> [--description "..."] [--private|--public] [--globe] [--docker] [--agent claude|none] [--yes] [--no-github]
 ```
 
 Running the bare command (or passing `--yes` without feature flags) scaffolds a **barebones** visualization app with a **private** GitHub repository by default. In interactive mode, the CLI also asks for an optional description, repository visibility, and whether to include the optional extras below:
@@ -27,18 +27,17 @@ Running the bare command (or passing `--yes` without feature flags) scaffolds a 
 | `--public` | `false` | Creates the GitHub repository as **public** and enables GitHub Pages (`GitHub Actions`) immediately. |
 | `--globe` | `false` | Adds `three` / `@types/three` and scaffolds a fullscreen `GlobeComponent` (`OrbitControls` with 1:1 cursor tracking and live theme reactivity) inside `.stage`. |
 | `--docker` | `false` | Adds a multi-stage production `Dockerfile` (Nginx SPA), `nginx.conf`, `.dockerignore`, and `.devcontainer/` configuration pre-installing GitHub CLI (`gh`) and an AI coding agent with its plugins (see [AI coding agents](#ai-coding-agents)). |
-| `--agent` | `claude` | AI coding agent pre-installed in `.devcontainer/` with `--docker`: `claude`, `opencode` or `none`. Asked interactively when `--docker` is chosen. `--no-claude` still works as a shorthand for `--agent none`. |
+| `--agent` | `claude` | AI coding agent pre-installed in `.devcontainer/` with `--docker`: `claude` or `none`. Asked interactively when `--docker` is chosen. `--no-claude` still works as a shorthand for `--agent none`. |
 | `--yes`, `-y` | `false` | Skips interactive prompts and accepts defaults. |
 | `--no-github` | `false` | Skips automatic GitHub repository creation and Pages setup. |
 
 ### AI coding agents
 
-With `--docker`, the Dev Container installs one AI coding agent plus the same plugins for each, through that agent's own plugin system (so the plugins' hooks and commands come along, not just their skills). Agent definitions live in [`cli/templates/agents.mjs`](./cli/templates/agents.mjs).
+With `--docker`, the Dev Container installs the AI coding agent and its plugins, through the agent's own plugin system (so the plugins' hooks and commands come along, not just their skills). Agent definitions live in [`cli/templates/agents.mjs`](./cli/templates/agents.mjs).
 
 | Agent | `--agent` | Installed with |
 | :--- | :--- | :--- |
 | Claude Code (default) | `claude` | `ponytail`, `modern-web-guidance`, and `code-review` from `claude-plugins-official` |
-| OpenCode | `opencode` | `ponytail` (plugin); `modern-web-guidance` copied into `~/.config/opencode/skills/` because it ships no OpenCode plugin |
 
 To switch an existing app, change `build.args.AI_AGENT` in `.devcontainer/devcontainer.json` and rebuild the container (the Dockerfile covers every agent); the agent's sign-in volume is listed under `mounts`. A plugin update reaches an existing container only after the agent's volume is removed, because the volume keeps the plugins installed when it was first created.
 
@@ -50,9 +49,6 @@ To install the plugins outside the Dev Container, by hand:
 /plugin install ponytail@ponytail
 /plugin marketplace add GoogleChrome/modern-web-guidance
 /plugin install modern-web-guidance@googlechrome
-
-# OpenCode
-opencode plugin add @dietrichgebert/ponytail
 ```
 
 Third-party plugins:

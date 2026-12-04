@@ -1,11 +1,11 @@
 /**
- * AI coding agents the Dev Container can pre-install, each with the same third-party plugins.
- * Every agent installs plugins through its own plugin system, so hooks and commands come along too.
+ * AI coding agents the Dev Container can pre-install.
+ * Plugins are installed through the agent's own plugin system, so hooks and commands come along too.
  */
 
 export const DEFAULT_AGENT = 'claude';
 
-/** Third-party plugins installed for every agent. Listed in the README with their licences. */
+/** Third-party plugins installed for the agent. Listed in the README with their licences. */
 export const PLUGINS = [
   { name: 'ponytail', repo: 'DietrichGebert/ponytail', license: 'MIT' },
   { name: 'modern-web-guidance', repo: 'GoogleChrome/modern-web-guidance', license: 'Apache-2.0' }
@@ -26,23 +26,6 @@ export const AGENTS = {
     version: 'claude --version',
     // Volume names are kept stable: `claude-config-*` is what existing Dev Containers already use.
     volumes: [['claude-config', '/home/node/.claude']]
-  },
-  opencode: {
-    label: 'OpenCode',
-    install: [
-      'curl -fsSL https://opencode.ai/install | OPENCODE_INSTALL_DIR=/home/node/.local/bin bash',
-      'opencode plugin add @dietrichgebert/ponytail',
-      // modern-web-guidance ships no OpenCode plugin, so its skill is copied into OpenCode's skills folder.
-      'git clone --depth 1 https://github.com/GoogleChrome/modern-web-guidance /tmp/mwg',
-      'mkdir -p /home/node/.config/opencode/skills',
-      'cp -r /tmp/mwg/skills/modern-web-guidance /home/node/.config/opencode/skills/',
-      'rm -rf /tmp/mwg'
-    ],
-    version: 'opencode --version',
-    volumes: [
-      ['opencode-config', '/home/node/.config/opencode'],
-      ['opencode-data', '/home/node/.local/share/opencode']
-    ]
   },
   none: { label: 'None', install: [], version: null, volumes: [] }
 };
