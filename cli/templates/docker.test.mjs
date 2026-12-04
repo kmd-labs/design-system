@@ -35,6 +35,7 @@ test('createDockerFiles defaults to Claude Code with its plugins and gh', () => 
 
   const devcontainer = JSON.parse(files.get('.devcontainer/devcontainer.json'));
   assert.equal(devcontainer.name, 'Solar Wind (Dev Container)');
+  assert.deepEqual(devcontainer.runArgs, ['--name', 'solar-wind']);
   assert.equal(devcontainer.build.args.AI_AGENT, 'claude');
   assert.deepEqual(devcontainer.mounts, [
     'source=claude-config-${localWorkspaceFolderBasename},target=/home/node/.claude,type=volume',

@@ -64,6 +64,13 @@ Third-party plugins:
 - [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) — MIT License
 - [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance) — Apache-2.0 License
 
+The Dev Container is named after the app. Use the same name for the production image and container, so they are easy to find and prune:
+
+```bash
+docker build -t <app-name> .
+docker run --name <app-name> -p 8080:80 <app-name>
+```
+
 > **Docker note:** Scaffolded apps consume `src/design-system` as a Git submodule, so `git clone --recurse-submodules <repo-url>` (or `git submodule update --init --recursive`) is required before running `docker build`.
 
 ### What the CLI Scaffolder Generates:
@@ -74,7 +81,7 @@ Third-party plugins:
   - **Top-Left:** `KMD | <App Name>` logotype pill + compact language selector (`EN` / `PL` / `ES`) initialized from `localStorage` and `navigator.languages`.
   - **Top-Right:** Visualization view/mode switcher dropdown.
   - **Bottom Dock:** Interactive timeline slider (`app-timeline-slider`), play/pause controls, and searchable Glossary popup trigger (`PopupService`).
-- **Agent Guidelines:** Includes `AGENTS.md` and `CLAUDE.md` (`@AGENTS.md`) at the repository root.
+- **Agent Guidelines:** Includes `AGENTS.md` and `CLAUDE.md` (imports `@AGENTS.md`) at the repository root. In Claude Code, the main session runs on Opus (`.claude/settings.json`) and delegates implementation to a Sonnet `worker` subagent (`.claude/agents/worker.md`).
 - **Automated Submodule Sync Action (`.github/workflows/sync-design-system.yml`):** Automatically pulls the latest `kmd-labs/design-system` commits on push webhook (`repository_dispatch`) and every 6 hours (`0 */6 * * *`), triggering a fresh build and deployment.
 
 ---

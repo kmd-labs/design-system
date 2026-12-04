@@ -153,12 +153,10 @@ const write = (relPath, content) => {
   fs.writeFileSync(fullPath, content, 'utf8');
 };
 
-// 1. Copy AGENTS.md and CLAUDE.md from design-system
-const agentsMdPath = path.join(DESIGN_SYSTEM_ROOT, 'AGENTS.md');
-if (fs.existsSync(agentsMdPath)) {
-  write('AGENTS.md', fs.readFileSync(agentsMdPath, 'utf8'));
+// 1. Copy the agent guidelines and Claude Code orchestration setup from design-system
+for (const relPath of ['AGENTS.md', 'CLAUDE.md', '.claude/settings.json', '.claude/agents/worker.md']) {
+  write(relPath, fs.readFileSync(path.join(DESIGN_SYSTEM_ROOT, relPath), 'utf8'));
 }
-write('CLAUDE.md', '@AGENTS.md\n');
 
 // 2. Write Angular app, workflows, and optional --globe / --docker templates
 const files = [

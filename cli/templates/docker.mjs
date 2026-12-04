@@ -108,6 +108,8 @@ CMD ["/bin/bash"]
               AI_AGENT: agent
             }
           },
+          // Fixed container name matching the repo, so it is easy to find and prune.
+          runArgs: ['--name', appSlug],
           workspaceFolder: '/workspace',
           workspaceMount:
             'source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated',

@@ -22,6 +22,8 @@
     "cli",
     "AGENTS.md",
     "CLAUDE.md",
+    ".claude/settings.json",
+    ".claude/agents",
     "README.md",
     "LICENSE"
   ],
