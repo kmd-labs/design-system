@@ -1,12 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createDockerFiles } from './docker.mjs';
+import { AGENT_NAMES, resolveAgent } from './agents.mjs';
 
 function toFileMap(entries) {
   return new Map(entries);
 }
 
-test('createDockerFiles returns expected files with Claude Code, plugins, and gh by default', () => {
+function devcontainerFor(agent) {
+  const files = toFileMap(createDockerFiles({ appSlug: 'solar-wind', appTitle: 'Solar Wind', agent }));
+  return JSON.parse(files.get('.devcontainer/devcontainer.json'));
+}
+
+test('createDockerFiles defaults to Claude Code with its plugins and gh', () => {
   const files = toFileMap(createDockerFiles({ appSlug: 'solar-wind', appTitle: 'Solar Wind' }));
 
   assert.deepEqual([...files.keys()], [
@@ -20,27 +26,31 @@ test('createDockerFiles returns expected files with Claude Code, plugins, and gh
   const devDockerfile = files.get('.devcontainer/Dockerfile');
   assert.ok(devDockerfile.includes('githubcli-archive-keyring.gpg'));
   assert.ok(devDockerfile.includes('apt-get install -y --no-install-recommends gh'));
-  assert.ok(devDockerfile.includes('ARG INSTALL_CLAUDE=true'));
+  assert.ok(devDockerfile.includes('ARG AI_AGENT=claude'));
   assert.ok(devDockerfile.includes('ENV PATH="/home/node/.local/bin:${PATH}"'));
   assert.ok(devDockerfile.includes('https://claude.ai/install.sh'));
   assert.ok(devDockerfile.includes('code-review@claude-plugins-official'));
-  assert.ok(devDockerfile.includes('DietrichGebert/ponytail'));
   assert.ok(devDockerfile.includes('ponytail@ponytail'));
+  assert.ok(devDockerfile.includes('modern-web-guidance@googlechrome'));
 
   const devcontainer = JSON.parse(files.get('.devcontainer/devcontainer.json'));
   assert.equal(devcontainer.name, 'Solar Wind (Dev Container)');
-  assert.equal(devcontainer.build.args.INSTALL_CLAUDE, 'true');
+  assert.deepEqual(devcontainer.runArgs, ['--name', 'solar-wind']);
+  assert.equal(devcontainer.build.args.AI_AGENT, 'claude');
   assert.deepEqual(devcontainer.mounts, [
     'source=claude-config-${localWorkspaceFolderBasename},target=/home/node/.claude,type=volume',
   ]);
 });
 
-test('createDockerFiles disables Claude Code install and ~/.claude mount when withClaude is false', () => {
-  const files = toFileMap(
-    createDockerFiles({ appSlug: 'solar-wind', appTitle: 'Solar Wind', withClaude: false })
-  );
+test('agent none sets the build arg and mounts no volumes', () => {
+  const none = devcontainerFor('none');
+  assert.equal(none.build.args.AI_AGENT, 'none');
+  assert.equal('mounts' in none, false);
+});
 
-  const devcontainer = JSON.parse(files.get('.devcontainer/devcontainer.json'));
-  assert.equal(devcontainer.build.args.INSTALL_CLAUDE, 'false');
-  assert.equal('mounts' in devcontainer, false);
+test('resolveAgent accepts known agents and rejects typos', () => {
+  assert.deepEqual(AGENT_NAMES, ['claude', 'none']);
+  assert.equal(resolveAgent(' Claude '), 'claude');
+  assert.throws(() => resolveAgent('cluade'), /Unknown agent "cluade"/);
+  assert.throws(() => createDockerFiles({ appSlug: 'a', appTitle: 'A', agent: 'gpt' }), /Unknown agent/);
 });

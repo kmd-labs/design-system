@@ -9,6 +9,7 @@ import { createAppFiles } from './templates/app.mjs';
 import { createWorkflowFiles } from './templates/workflows.mjs';
 import { createGlobeFiles } from './templates/globe.mjs';
 import { createDockerFiles } from './templates/docker.mjs';
+import { AGENTS, AGENT_NAMES, DEFAULT_AGENT, resolveAgent } from './templates/agents.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,7 +31,18 @@ const toTitle = slug =>
 
 let withDocker = process.argv.includes('--docker');
 let withGlobe = process.argv.includes('--globe');
-const withClaude = !process.argv.includes('--no-claude');
+const agentFlagIdx = process.argv.indexOf('--agent');
+const agentFlag = agentFlagIdx !== -1 ? process.argv[agentFlagIdx + 1] : undefined;
+// `--no-claude` predates `--agent` and stays as a shorthand for `--agent none`.
+let agent = agentFlag ?? (process.argv.includes('--no-claude') ? 'none' : undefined);
+if (agent !== undefined) {
+  try {
+    agent = resolveAgent(agent);
+  } catch (err) {
+    console.error(`\nError: ${err.message}\n`);
+    process.exit(1);
+  }
+}
 let isPrivate = !process.argv.includes('--public');
 let appDescription = '';
 const descFlagIdx = process.argv.findIndex(a => a === '--description' || a === '-d');
@@ -40,7 +52,7 @@ if (descFlagIdx !== -1 && process.argv[descFlagIdx + 1] && !process.argv[descFla
 
 const args = [];
 for (let i = 2; i < process.argv.length; i++) {
-  if (process.argv[i] === '--description' || process.argv[i] === '-d') {
+  if (process.argv[i] === '--description' || process.argv[i] === '-d' || process.argv[i] === '--agent') {
     i++;
     continue;
   }
@@ -98,6 +110,20 @@ if (process.stdin.isTTY && !process.argv.includes('--yes') && !process.argv.incl
       withDocker = /^y(es)?$/i.test(dockerAnswer);
     }
 
+    if (withDocker && agent === undefined) {
+      const options = AGENT_NAMES.map(name => `${name} = ${AGENTS[name].label}`).join(', ');
+      while (agent === undefined) {
+        const agentAnswer = (
+          await rl.question(`? AI coding agent for the Dev Container (${options}) (${DEFAULT_AGENT}): `)
+        ).trim();
+        try {
+          agent = resolveAgent(agentAnswer || DEFAULT_AGENT);
+        } catch (err) {
+          console.log(`⚠️  ${err.message}`);
+        }
+      }
+    }
+
     if (!process.argv.includes('--public') && !process.argv.includes('--private')) {
       const privateAnswer = (await rl.question(`? Make GitHub repository private? (Y/n): `)).trim();
       isPrivate = !/^n(o)?$/i.test(privateAnswer);
@@ -107,7 +133,7 @@ if (process.stdin.isTTY && !process.argv.includes('--yes') && !process.argv.incl
   }
 } else if (!appSlug) {
   console.error(
-    '\nUsage: npx github:kmd-labs/design-system [app-name] [--description "..."] [--private|--public] [--docker] [--no-claude] [--globe] [--yes] [--no-github]\n'
+    '\nUsage: npx github:kmd-labs/design-system [app-name] [--description "..."] [--private|--public] [--docker] [--agent claude|none] [--globe] [--yes] [--no-github]\n'
   );
   process.exit(1);
 }
@@ -127,19 +153,17 @@ const write = (relPath, content) => {
   fs.writeFileSync(fullPath, content, 'utf8');
 };
 
-// 1. Copy AGENTS.md and CLAUDE.md from design-system
-const agentsMdPath = path.join(DESIGN_SYSTEM_ROOT, 'AGENTS.md');
-if (fs.existsSync(agentsMdPath)) {
-  write('AGENTS.md', fs.readFileSync(agentsMdPath, 'utf8'));
+// 1. Copy the agent guidelines and Claude Code orchestration setup from design-system
+for (const relPath of ['AGENTS.md', 'CLAUDE.md', '.claude/settings.json', '.claude/agents/worker.md']) {
+  write(relPath, fs.readFileSync(path.join(DESIGN_SYSTEM_ROOT, relPath), 'utf8'));
 }
-write('CLAUDE.md', '@AGENTS.md\n');
 
 // 2. Write Angular app, workflows, and optional --globe / --docker templates
 const files = [
   ...createAppFiles({ appSlug, appTitle, appDescription, withGlobe }),
   ...createWorkflowFiles({ appSlug, appTitle, isPrivate }),
   ...(withGlobe ? createGlobeFiles() : []),
-  ...(withDocker ? createDockerFiles({ appSlug, appTitle, withClaude }) : [])
+  ...(withDocker ? createDockerFiles({ appSlug, appTitle, agent: agent ?? DEFAULT_AGENT }) : [])
 ];
 
 for (const [relPath, content] of files) {

@@ -28,6 +28,7 @@ jobs:
           - name: globe-and-docker
             flags: '--globe --docker --yes --no-github'
             docker: true
+            agent: claude
 
     steps:
       - uses: actions/checkout@v4
@@ -68,5 +69,9 @@ jobs:
         if: matrix.docker
         working-directory: /tmp/scaffold-test/test-${{ matrix.name }}
         run: |
-          docker build -f .devcontainer/Dockerfile -t "test-${{ matrix.name }}-dev:ci" .
-          docker run --rm "test-${{ matrix.name }}-dev:ci" bash -lc 'gh --version && claude --version'
+          # Each plugin install step fails the build on error, so a successful build means they installed.
+          docker build -f .devcontainer/Dockerfile --build-arg AI_AGENT=${{ matrix.agent }} -t "test-${{ matrix.name }}-dev:ci" .
+          case "${{ matrix.agent }}" in
+            claude) CHECK='claude --version' ;;
+          esac
+          docker run --rm "test-${{ matrix.name }}-dev:ci" bash -lc "gh --version && $CHECK"
