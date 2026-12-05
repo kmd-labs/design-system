@@ -63,13 +63,11 @@
 
   &--highlighted {
     border-color: #facc15;
-    box-shadow: inset 3px 0 0 #facc15;
     background: color("surface-muted");
   }
 
   &--selected {
     border-color: color("link-color");
-    box-shadow: inset 3px 0 0 color("link-color");
     background: color("surface-muted");
   }
 }
