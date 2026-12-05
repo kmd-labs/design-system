@@ -72,7 +72,7 @@ docker run --name <app-name> -p 8080:80 <app-name>
   - **Top-Left:** `KMD | <App Name>` logotype pill + compact language selector (`EN` / `PL` / `ES`) initialized from `localStorage` and `navigator.languages`.
   - **Top-Right:** Visualization view/mode switcher dropdown.
   - **Bottom Dock:** Interactive timeline slider (`app-timeline-slider`), play/pause controls, and searchable Glossary popup trigger (`PopupService`).
-- **Agent Guidelines:** Includes `AGENTS.md` and `CLAUDE.md` (imports `@AGENTS.md`) at the repository root. In Claude Code, the main session runs on Opus (`.claude/settings.json`) and delegates implementation to a Sonnet `worker` subagent (`.claude/agents/worker.md`).
+- **Agent Guidelines:** Includes `AGENTS.md` and `CLAUDE.md` (imports `@AGENTS.md`) at the repository root. In Claude Code, the main session runs on Opus (`.claude/settings.json`) and delegates implementation to a Sonnet `worker` subagent (`.claude/agents/worker.md`). A status line (`statusLine` in `.claude/settings.json`) always shows plan usage (5-hour and weekly limits with reset times), context use and session cost, so there is no need to run `/usage`.
 - **Automated Submodule Sync Action (`.github/workflows/sync-design-system.yml`):** Automatically pulls the latest `kmd-labs/design-system` commits on push webhook (`repository_dispatch`) and every 6 hours (`0 */6 * * *`), triggering a fresh build and deployment.
 
 ---

@@ -9,7 +9,7 @@
     "kmd-og": "./cli/og.mjs"
   },
   "scripts": {
-    "test": "node --test cli/og.test.mjs cli/templates/docker.test.mjs"
+    "test": "node --test cli/og.test.mjs cli/templates/docker.test.mjs cli/statusline.test.mjs"
   },
   "files": [
     "_variables.scss",
