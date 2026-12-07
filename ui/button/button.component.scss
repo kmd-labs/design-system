@@ -21,7 +21,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background transition("fast"), border-color transition("fast"), color transition("fast"), transform transition("fast");
+  box-sizing: border-box;
+  text-decoration: none;
+  transition: background transition("fast"), border-color transition("fast"), color transition("fast"), box-shadow transition("fast"), transform transition("fast");
   user-select: none;
   white-space: nowrap;
 
@@ -70,6 +72,29 @@
       width: 40px;
       min-width: 40px;
       padding: 0;
+    }
+  }
+
+  // Variant: primary (brand accent CTA)
+  &--primary {
+    border-radius: radius("pill");
+    background: color("accent");
+    border-color: transparent;
+    color: color("on-accent");
+    font-weight: font-weight("semibold");
+    box-shadow: 0 3px 12px color("accent-glow");
+
+    ::ng-deep lucide-icon {
+      display: inline-flex;
+      align-items: center;
+      color: inherit;
+    }
+
+    &:hover:not(:disabled) {
+      background: color("accent-hover");
+      border-color: transparent;
+      color: color("on-accent");
+      box-shadow: 0 6px 18px color("accent-glow");
     }
   }
 

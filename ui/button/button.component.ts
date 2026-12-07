@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 
-export type ButtonVariant = 'default' | 'ghost' | 'preset' | 'toggle' | 'play';
+export type ButtonVariant = 'default' | 'primary' | 'ghost' | 'preset' | 'toggle' | 'play';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 @Component({
@@ -22,6 +22,9 @@ export class ButtonComponent {
   @Input() ariaLabel: string | null = null;
   @Input() titleText: string | null = null;
   @Input() extraClass = '';
+  @Input() href: string | null = null;
+  @Input() target: string | null = null;
+  @Input() rel: string | null = null;
 
   @Output() btnClick = new EventEmitter<MouseEvent>();
 
@@ -38,8 +41,10 @@ export class ButtonComponent {
   }
 
   handleClick(event: MouseEvent) {
-    if (!this.disabled) {
-      this.btnClick.emit(event);
+    if (this.disabled) {
+      event.preventDefault();
+      return;
     }
+    this.btnClick.emit(event);
   }
 }
