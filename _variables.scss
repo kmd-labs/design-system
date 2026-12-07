@@ -368,7 +368,9 @@ $radii: (
 );
 
 // Single height shared by every interactive control (buttons, dropdown triggers, icon buttons)
+$control-height-sm: 28px;
 $control-height: 32px;
+$control-height-lg: 40px;
 
 // Single unified font family across all UI controls and 2D/3D canvas labels
 $font-family: "Inter", sans-serif;
@@ -445,6 +447,13 @@ $opacities: (
   "pin-active": 0.8,
 );
 
+// ─── Shadow Tokens ───────────────────────────────────────────────────────────
+
+$shadows: (
+  "cta": 0 3px 12px var(--color-accent-glow),
+  "cta-hover": 0 6px 18px var(--color-accent-glow),
+);
+
 // ─── Functions ────────────────────────────────────────────────────────────────
 
 @function color($key) {
@@ -508,6 +517,14 @@ $opacities: (
     @return var(--opacity-#{$key});
   }
   @warn "Unknown opacity `#{$key}` in $opacities map.";
+  @return null;
+}
+
+@function shadow($key) {
+  @if map.has-key($shadows, $key) {
+    @return map.get($shadows, $key);
+  }
+  @warn "Unknown shadow `#{$key}` in $shadows map.";
   @return null;
 }
 

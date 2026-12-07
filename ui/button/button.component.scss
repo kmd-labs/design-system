@@ -4,6 +4,7 @@
   display: inline-flex;
 }
 
+:host.btn,
 .btn {
   font: inherit;
   font-size: font-size("xs");
@@ -13,15 +14,17 @@
   background: color("btn-bg");
   border: 1px solid color("line");
   border-radius: radius("control");
-  padding: 6px 12px;
+  padding: spacing("xxs") spacing("md");
   height: $control-height;
   min-height: $control-height;
-  gap: 6px;
+  gap: spacing("xs");
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background transition("fast"), border-color transition("fast"), color transition("fast"), transform transition("fast");
+  box-sizing: border-box;
+  text-decoration: none;
+  transition: background transition("fast"), border-color transition("fast"), color transition("fast"), box-shadow transition("fast"), transform transition("fast");
   user-select: none;
   white-space: nowrap;
 
@@ -35,7 +38,7 @@
   }
 
   &:disabled {
-    opacity: 0.5;
+    opacity: opacity("half");
     cursor: not-allowed;
   }
 
@@ -48,28 +51,51 @@
 
   // Size variants
   &--sm {
-    height: 28px;
-    min-height: 28px;
-    padding: 4px 8px;
+    height: $control-height-sm;
+    min-height: $control-height-sm;
+    padding: spacing("xxs") spacing("xs");
     font-size: font-size("xxs");
 
     &.btn--icon {
-      width: 28px;
-      min-width: 28px;
+      width: $control-height-sm;
+      min-width: $control-height-sm;
       padding: 0;
     }
   }
 
   &--lg {
-    height: 40px;
-    min-height: 40px;
-    padding: 8px 16px;
+    height: $control-height-lg;
+    min-height: $control-height-lg;
+    padding: spacing("xs") spacing("lg");
     font-size: font-size("sm");
 
     &.btn--icon {
-      width: 40px;
-      min-width: 40px;
+      width: $control-height-lg;
+      min-width: $control-height-lg;
       padding: 0;
+    }
+  }
+
+  // Variant: cta (brand accent call-to-action, matches DropdownComponent)
+  &--cta {
+    border-radius: radius("pill");
+    background: color("accent");
+    border-color: transparent;
+    color: color("on-accent");
+    font-weight: font-weight("semibold");
+    box-shadow: shadow("cta");
+
+    ::ng-deep lucide-icon {
+      display: inline-flex;
+      align-items: center;
+      color: inherit;
+    }
+
+    &:hover:not(:disabled) {
+      background: color("accent-hover");
+      border-color: transparent;
+      color: color("on-accent");
+      box-shadow: shadow("cta-hover");
     }
   }
 
@@ -107,7 +133,7 @@
   // Variant: play button
   &--play {
     border-radius: radius("pill");
-    padding: 7px 12px;
+    padding: spacing("xxs") spacing("md");
     font-size: font-size("xs");
 
     &.btn--icon {
@@ -124,7 +150,7 @@
 
   // Variant: toggle button
   &--toggle {
-    padding: 7px 12px;
+    padding: spacing("xxs") spacing("md");
     font-size: font-size("xs");
 
     &.btn--icon {
