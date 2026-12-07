@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 
-export type ButtonVariant = 'default' | 'primary' | 'ghost' | 'preset' | 'toggle' | 'play';
+export type ButtonVariant = 'default' | 'cta' | 'ghost' | 'preset' | 'toggle' | 'play';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 @Component({
@@ -22,9 +22,6 @@ export class ButtonComponent {
   @Input() ariaLabel: string | null = null;
   @Input() titleText: string | null = null;
   @Input() extraClass = '';
-  @Input() href: string | null = null;
-  @Input() target: string | null = null;
-  @Input() rel: string | null = null;
 
   @Output() btnClick = new EventEmitter<MouseEvent>();
 
@@ -41,10 +38,36 @@ export class ButtonComponent {
   }
 
   handleClick(event: MouseEvent) {
-    if (this.disabled) {
-      event.preventDefault();
-      return;
+    if (!this.disabled) {
+      this.btnClick.emit(event);
     }
-    this.btnClick.emit(event);
   }
+}
+
+@Component({
+  selector: 'a[app-button]',
+  standalone: true,
+  template: '<ng-content></ng-content>',
+  styleUrl: './button.component.scss',
+  host: {
+    class: 'btn',
+    '[class.btn--default]': "variant === 'default'",
+    '[class.btn--cta]': "variant === 'cta'",
+    '[class.btn--ghost]': "variant === 'ghost'",
+    '[class.btn--preset]': "variant === 'preset'",
+    '[class.btn--toggle]': "variant === 'toggle'",
+    '[class.btn--play]': "variant === 'play'",
+    '[class.btn--sm]': "size === 'sm'",
+    '[class.btn--lg]': "size === 'lg'",
+    '[class.btn--active]': 'active',
+    '[class.btn--hot]': 'hot',
+    '[class.btn--icon]': 'iconOnly'
+  }
+})
+export class LinkButtonComponent {
+  @Input() variant: ButtonVariant = 'default';
+  @Input() size: ButtonSize = 'md';
+  @Input() active = false;
+  @Input() hot = false;
+  @Input() iconOnly = false;
 }

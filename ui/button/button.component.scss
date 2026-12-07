@@ -4,6 +4,7 @@
   display: inline-flex;
 }
 
+:host.btn,
 .btn {
   font: inherit;
   font-size: font-size("xs");
@@ -75,8 +76,8 @@
     }
   }
 
-  // Variant: primary (brand accent CTA)
-  &--primary {
+  // Variant: cta (brand accent call-to-action, matches DropdownComponent)
+  &--cta {
     border-radius: radius("pill");
     background: color("accent");
     border-color: transparent;
