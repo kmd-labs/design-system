@@ -43,6 +43,11 @@ jobs:
           cd /tmp/scaffold-test
           node "${{ github.workspace }}/cli/index.mjs" "test-${{ matrix.name }}" ${{ matrix.flags }}
 
+      - name: Check Claude status line only with Docker
+        working-directory: /tmp/scaffold-test/test-${{ matrix.name }}
+        run: |
+          node -e "const s=require('./.claude/settings.json');if(!!s.statusLine!==${{ matrix.docker }})process.exit(1)"
+
       - name: Overlay PR design-system into scaffolded app
         run: |
           rm -rf "/tmp/scaffold-test/test-${{ matrix.name }}/src/design-system"

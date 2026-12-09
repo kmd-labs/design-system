@@ -1,7 +1,7 @@
 /**
  * Generates GitHub Actions workflows and helper scripts (OG image generation & GitHub repo setup).
  */
-export function createWorkflowFiles({ appSlug, appTitle, isPrivate = true }) {
+export function createWorkflowFiles({ appSlug, appTitle, isPrivate = false }) {
   const protectionPayload = JSON.stringify(
     {
       required_status_checks: null,
