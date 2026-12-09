@@ -43,7 +43,7 @@ if (agent !== undefined) {
     process.exit(1);
   }
 }
-let isPrivate = !process.argv.includes('--public');
+let isPrivate = process.argv.includes('--private');
 let appDescription = '';
 const descFlagIdx = process.argv.findIndex(a => a === '--description' || a === '-d');
 if (descFlagIdx !== -1 && process.argv[descFlagIdx + 1] && !process.argv[descFlagIdx + 1].startsWith('-')) {
@@ -125,8 +125,8 @@ if (process.stdin.isTTY && !process.argv.includes('--yes') && !process.argv.incl
     }
 
     if (!process.argv.includes('--public') && !process.argv.includes('--private')) {
-      const privateAnswer = (await rl.question(`? Make GitHub repository private? (Y/n): `)).trim();
-      isPrivate = !/^n(o)?$/i.test(privateAnswer);
+      const privateAnswer = (await rl.question(`? Make GitHub repository private? (y/N): `)).trim();
+      isPrivate = /^y(es)?$/i.test(privateAnswer);
     }
   } finally {
     rl.close();
