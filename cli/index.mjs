@@ -9,7 +9,6 @@ import { createAppFiles } from './templates/app.mjs';
 import { createWorkflowFiles } from './templates/workflows.mjs';
 import { createGlobeFiles } from './templates/globe.mjs';
 import { createDockerFiles } from './templates/docker.mjs';
-import { createClaudeSettings } from './templates/claude-settings.mjs';
 import { AGENTS, AGENT_NAMES, DEFAULT_AGENT, resolveAgent } from './templates/agents.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -44,7 +43,7 @@ if (agent !== undefined) {
     process.exit(1);
   }
 }
-let isPrivate = process.argv.includes('--private') && !process.argv.includes('--public');
+let isPrivate = !process.argv.includes('--public');
 let appDescription = '';
 const descFlagIdx = process.argv.findIndex(a => a === '--description' || a === '-d');
 if (descFlagIdx !== -1 && process.argv[descFlagIdx + 1] && !process.argv[descFlagIdx + 1].startsWith('-')) {
@@ -126,15 +125,15 @@ if (process.stdin.isTTY && !process.argv.includes('--yes') && !process.argv.incl
     }
 
     if (!process.argv.includes('--public') && !process.argv.includes('--private')) {
-      const privateAnswer = (await rl.question(`? Make GitHub repository private? (y/N): `)).trim();
-      isPrivate = /^y(es)?$/i.test(privateAnswer);
+      const privateAnswer = (await rl.question(`? Make GitHub repository private? (Y/n): `)).trim();
+      isPrivate = !/^n(o)?$/i.test(privateAnswer);
     }
   } finally {
     rl.close();
   }
 } else if (!appSlug) {
   console.error(
-    '\nUsage: npx github:kmd-labs/design-system [app-name] [--description "..."] [--public|--private] [--docker] [--agent claude|none] [--globe] [--yes] [--no-github]\n'
+    '\nUsage: npx github:kmd-labs/design-system [app-name] [--description "..."] [--private|--public] [--docker] [--agent claude|none] [--globe] [--yes] [--no-github]\n'
   );
   process.exit(1);
 }
@@ -156,11 +155,7 @@ const write = (relPath, content) => {
 
 // 1. Copy the agent guidelines and Claude Code orchestration setup from design-system
 for (const relPath of ['AGENTS.md', 'CLAUDE.md', '.claude/settings.json', '.claude/agents/worker.md']) {
-  let content = fs.readFileSync(path.join(DESIGN_SYSTEM_ROOT, relPath), 'utf8');
-  if (relPath === '.claude/settings.json') {
-    content = createClaudeSettings(content, { withStatusLine: withDocker && (agent ?? DEFAULT_AGENT) === 'claude' });
-  }
-  write(relPath, content);
+  write(relPath, fs.readFileSync(path.join(DESIGN_SYSTEM_ROOT, relPath), 'utf8'));
 }
 
 // 2. Write Angular app, workflows, and optional --globe / --docker templates
