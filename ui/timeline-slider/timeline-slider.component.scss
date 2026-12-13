@@ -9,20 +9,30 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  // Native range thumb diameter. Single source for thumb, nodes and labels.
+  --timeline-thumb-size: 16px;
 
   &__events {
     position: relative;
     height: 42px;
-    width: calc(100% - 42px);
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
   }
 
   &__event {
     position: absolute;
     top: 0;
+    // A native range thumb centre travels from thumb/2 to 100% - thumb/2.
+    left: calc(var(--timeline-thumb-size) / 2 + var(--marker-pos, 0) * (100% - var(--timeline-thumb-size)));
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    // Edge labels grow inwards so they never overhang the slider (and the panel padding); the stem stays on the node.
+    &:first-child { transform: translateX(-1px); align-items: flex-start; }
+    &:last-child { transform: translateX(calc(-100% + 1px)); align-items: flex-end; }
   }
 
   &__stem {
@@ -41,14 +51,19 @@
   }
 
   &__row {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 10px;
+    column-gap: 10px;
     width: 100%;
+
+    // No [timelineAction] projected: give the track the full width (no empty column + gap).
+    &:not(:has(.timeline-slider__action > *)) { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
   }
 
   &__track {
-    flex: 1;
+    grid-column: 1;
+    grid-row: 2;
     min-width: 0;
     position: relative;
     height: 22px;
@@ -81,8 +96,15 @@
     pointer-events: none;
   }
 
+  &__nodes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
   &__node {
     position: absolute;
+    left: calc(var(--timeline-thumb-size) / 2 + var(--marker-pos, 0) * (100% - var(--timeline-thumb-size)));
     top: 50%;
     width: 10px;
     height: 10px;
@@ -123,9 +145,9 @@
     &::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 16px;
-      height: 16px;
-      margin-top: -5px;
+      width: var(--timeline-thumb-size);
+      height: var(--timeline-thumb-size);
+      margin-top: calc((6px - var(--timeline-thumb-size)) / 2);
       border-radius: 50%;
       background: color("slider-thumb-bg");
       border: 3px solid var(--thumb-color, #{color("accent")});
@@ -143,8 +165,8 @@
     }
 
     &::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
+      width: var(--timeline-thumb-size);
+      height: var(--timeline-thumb-size);
       border-radius: 50%;
       background: color("slider-thumb-bg");
       border: 3px solid var(--thumb-color, #{color("accent")});
@@ -158,7 +180,9 @@
   }
 
   &__action {
-    flex: none;
+    &:empty { display: none; }
+    grid-column: 2;
+    grid-row: 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -166,7 +190,7 @@
 
   @include respond-to("mobile") {
     &__row {
-      gap: 8px;
+      column-gap: 8px;
     }
 
     &__events {
@@ -180,7 +204,9 @@
       margin-bottom: 6px;
     }
 
-    &__event {
+    &__event,
+    &__event:first-child,
+    &__event:last-child {
       position: static;
       transform: none;
 
@@ -201,8 +227,10 @@
   }
 
   @include respond-to("mobile-landscape") {
+    --timeline-thumb-size: 14px;
+
     &__row {
-      gap: 6px;
+      column-gap: 6px;
     }
 
     &__events {
@@ -216,7 +244,9 @@
       margin-bottom: 4px;
     }
 
-    &__event {
+    &__event,
+    &__event:first-child,
+    &__event:last-child {
       position: static;
       transform: none;
 
@@ -245,16 +275,7 @@
     &__input {
       height: 18px;
 
-      &::-webkit-slider-thumb {
-        width: 14px;
-        height: 14px;
-        margin-top: -4px;
-      }
-
-      &::-moz-range-thumb {
-        width: 14px;
-        height: 14px;
-      }
+      // thumb size follows --timeline-thumb-size (14px in this variant)
     }
   }
 }

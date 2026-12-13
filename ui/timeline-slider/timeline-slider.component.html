@@ -2,6 +2,9 @@
   class="timeline-slider"
   [style.--thumb-color]="thumbColor()"
   [style.--timeline-rail-bg]="trackGradient()">
+  <!-- Grid: column 1 shares ONE coordinate space for labels, stems, nodes and thumb;
+       column 2 is the action slot, aligned with the track row. -->
+  <div class="timeline-slider__row">
   <!-- Top: Event Buttons -->
   @if (markers().length > 0) {
     <div class="timeline-slider__events">
@@ -10,7 +13,7 @@
           class="timeline-slider__event"
           [class.timeline-slider__event--active]="m.active"
           [class.timeline-slider__event--hot]="!!m.hot"
-          [style.left.%]="markerPct(m)">
+          [style.--marker-pos]="markerFraction(m)">
           <app-button
             variant="toggle"
             [active]="!!m.active"
@@ -25,15 +28,16 @@
   }
 
   <!-- Bottom: Slider Track + Action Button vertically centered together -->
-  <div class="timeline-slider__row">
     <div class="timeline-slider__track">
       <div class="timeline-slider__rail" aria-hidden="true">
+      </div>
+      <div class="timeline-slider__nodes" aria-hidden="true">
         @for (m of markers(); track m.id) {
           <span
             class="timeline-slider__node"
             [class.timeline-slider__node--active]="m.active"
             [class.timeline-slider__node--hot]="!!m.hot"
-            [style.left.%]="markerPct(m)">
+            [style.--marker-pos]="markerFraction(m)">
           </span>
         }
       </div>

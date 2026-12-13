@@ -34,6 +34,11 @@ export class TimelineSliderComponent {
     return ((m.value - this.min()) / span) * 100;
   }
 
+  /** Marker position as a 0..1 fraction of the value range. */
+  markerFraction(m: TimelineMarker): number {
+    return this.markerPct(m) / 100;
+  }
+
   onRangeInput(event: Event) {
     const next = parseFloat((event.target as HTMLInputElement).value);
     this.valueChange.emit(next);

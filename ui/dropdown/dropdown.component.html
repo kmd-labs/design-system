@@ -51,7 +51,12 @@
             @if (opt.icon; as optIcon) {
               <lucide-icon [img]="optIcon" [size]="14"></lucide-icon>
             }
-            <span class="dropdown__item-label">{{ opt.label }}</span>
+            <span class="dropdown__item-label">
+              {{ opt.label }}
+              @if (opt.description) {
+                <span class="dropdown__item-desc">{{ opt.description }}</span>
+              }
+            </span>
             @if (opt.badge) {
               <span class="dropdown__item-badge">{{ opt.badge }}</span>
             }

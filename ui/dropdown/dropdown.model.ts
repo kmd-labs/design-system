@@ -19,6 +19,8 @@ export interface DropdownOption<T = string> {
   /** Optional compact code/label shown on the trigger button (e.g. "EN", "PL", "ES"). */
   shortLabel?: string;
   /** Optional secondary badge or description in the menu item. */
+  /** Grey, smaller secondary line shown below the label. */
+  description?: string;
   badge?: string;
   icon?: LucideIconData | null | undefined;
   /** Special action decorator/style, e.g. high-contrast accent button for contact or primary CTAs. */
