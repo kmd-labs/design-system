@@ -167,6 +167,16 @@
 
   &__item-label {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__item-desc {
+    font-size: font-size("xxs");
+    font-weight: font-weight("regular");
+    color: color("text-dim");
+    line-height: 1.35;
   }
 
   &__item-badge {

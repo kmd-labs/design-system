@@ -29,6 +29,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    // Edge labels grow inwards so they never overhang the slider (and the panel padding); the stem stays on the node.
+    &:first-child { transform: translateX(-1px); align-items: flex-start; }
+    &:last-child { transform: translateX(calc(-100% + 1px)); align-items: flex-end; }
   }
 
   &__stem {
@@ -52,6 +56,9 @@
     align-items: center;
     column-gap: 10px;
     width: 100%;
+
+    // No [timelineAction] projected: give the track the full width (no empty column + gap).
+    &:not(:has(.timeline-slider__action > *)) { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
   }
 
   &__track {
@@ -173,6 +180,7 @@
   }
 
   &__action {
+    &:empty { display: none; }
     grid-column: 2;
     grid-row: 2;
     display: inline-flex;
@@ -196,7 +204,9 @@
       margin-bottom: 6px;
     }
 
-    &__event {
+    &__event,
+    &__event:first-child,
+    &__event:last-child {
       position: static;
       transform: none;
 
@@ -234,7 +244,9 @@
       margin-bottom: 4px;
     }
 
-    &__event {
+    &__event,
+    &__event:first-child,
+    &__event:last-child {
       position: static;
       transform: none;
 

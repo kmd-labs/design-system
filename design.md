@@ -356,8 +356,10 @@ Universal pill button maintaining `$control-height: 32px`.
 </app-button>
 ```
 
+`app-button` with `variant="toggle"` exposes its `active` state to assistive tech as `aria-pressed`.
+
 ### 6.2 Dropdown (`DropdownComponent` / `app-dropdown`)
-Accessible floating dropdown menu with keyboard navigation, active state indicator, and optional badge/icon support.
+Accessible floating dropdown menu with keyboard navigation, active state indicator, and optional badge/icon support. An option's optional `description` renders as a grey, smaller line below its label (the `badge` stays inline to the right).
 
 ```html
 <app-dropdown
@@ -407,7 +409,7 @@ export class DockComponent {
 ```
 
 ### 6.5 Tooltip (`TooltipDirective` / `[appTooltip]`)
-Lightweight contextual tooltip directive positioned automatically:
+Lightweight contextual tooltip directive positioned automatically; after rendering, `TooltipComponent` measures itself and shifts so it keeps a `--dock-offset-x` gap (16px, 8px on mobile) from every viewport edge:
 
 ```html
 <app-button [iconOnly]="true" [appTooltip]="'Download historical SST data'">

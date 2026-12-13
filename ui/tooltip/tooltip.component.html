@@ -10,6 +10,8 @@
   [class.ui-tooltip--closable]="tooltip.closable()"
   [style.left.px]="tooltip.x()"
   [style.top.px]="tooltip.y()"
+  [style.margin-left.px]="dx()"
+  [style.margin-top.px]="dy()"
   (pointerdown)="$event.stopPropagation()">
   @if (tooltip.closable()) {
     <button
