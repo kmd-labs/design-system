@@ -16,7 +16,7 @@
 
 .popup-dialog {
   width: 100%;
-  max-height: min(calc(100vh - var(--popup-top-padding, 74px) - var(--spacing-lg, 16px)), 720px);
+  max-height: min(calc(100dvh - var(--popup-top-padding, 74px) - var(--spacing-lg, 16px)), 720px);
   display: flex;
   flex-direction: column;
   border-radius: radius("card");
@@ -135,7 +135,7 @@
   }
 
   .popup-dialog {
-    max-height: calc(100vh - var(--popup-top-padding, 58px) - var(--spacing-sm, 10px));
+    max-height: calc(100dvh - var(--popup-top-padding, 58px) - var(--spacing-sm, 10px));
   }
 }
 
@@ -146,7 +146,7 @@
   }
 
   .popup-dialog {
-    max-height: calc(100vh - var(--popup-top-padding, 50px) - var(--spacing-xs, 8px));
+    max-height: calc(100dvh - var(--popup-top-padding, 50px) - var(--spacing-xs, 8px));
 
     &__header {
       padding: 8px 12px 6px;

@@ -1,4 +1,4 @@
-import { Component, ElementRef, effect, inject, signal, untracked } from '@angular/core';
+import { Component, ElementRef, Input, effect, inject, signal, untracked } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LucideAngularModule, X } from 'lucide-angular';
 import { TooltipService } from './tooltip.service';
@@ -13,6 +13,8 @@ import { TooltipService } from './tooltip.service';
 export class TooltipComponent {
   readonly tooltip = inject(TooltipService);
   readonly xIcon = X;
+  /** Accessible label of the close button on closable tooltips; pass the translated string. */
+  @Input() closeAriaLabel = 'Close';
   private readonly host = inject(ElementRef<HTMLElement>);
   /** Shift (px) that keeps the tooltip inside the viewport, applied as margins. */
   readonly dx = signal(0);

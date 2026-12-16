@@ -594,7 +594,7 @@ export class AppComponent {
   </footer>
 
   <app-popup [closeAriaLabel]="t.close"></app-popup>
-  <app-tooltip></app-tooltip>
+  <app-tooltip [closeAriaLabel]="t.close"></app-tooltip>
 </main>
 `
     ],
@@ -605,7 +605,7 @@ export class AppComponent {
 .viewport {
   position: relative;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh; // dynamic viewport: the bottom dock stays above the mobile URL bar
   overflow: hidden;
   background: color("bg-deep");
 }

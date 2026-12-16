@@ -17,7 +17,7 @@
     <button
       type="button"
       class="ui-tooltip__close-btn"
-      aria-label="Close"
+      [attr.aria-label]="closeAriaLabel"
       (click)="onCloseClick($event)"
       (pointerdown)="$event.stopPropagation()">
       <lucide-icon [img]="xIcon" [size]="12"></lucide-icon>
