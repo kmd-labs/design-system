@@ -6,7 +6,7 @@ This document defines the mandatory UI, architectural, and engineering conventio
 
 ## 1. Core Philosophy: Zero Friction, Visualization First
 
-- **Immediate Immersion:** The interactive visualization (3D globe, canvas, simulation, or chart) occupies `100vw × 100vh` and is immediately interactive upon page load.
+- **Immediate Immersion:** The interactive visualization (3D globe, canvas, simulation, or chart) occupies `100vw × 100dvh` (dynamic viewport height, so the bottom dock clears the mobile URL bar) and is immediately interactive upon page load.
 - **No Settings Bloat:** Never add settings modals, preferences drawers, theme switchers, or onboarding popups that block or distract from the visualization.
 - **Light Theme Default & Optional Midnight Dark Theme:** KMD applications use the canonical **Light Theme** defined in `_variables.scss` (`neutral-50` `#f5f7fb` airy background with frosted glass panels) by default.
   - An opt-in blue **"Midnight"** dark theme is available under `:root[data-theme="dark"]` via `ThemeService.setMode('dark')`, keeping the signature `#D37400` orange accent and automatically switching brand/splash/about logotypes to `kmd-white-orange.svg`.

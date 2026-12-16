@@ -9,7 +9,7 @@ Welcome to the **KMD (`kmd-labs`) Design System** specification and documentatio
 All KMD visualization applications are built upon four fundamental design pillars:
 
 1. **Immediate Immersion:**
-   - The interactive visualization (3D WebGL globe, 2D simulation canvas, or interactive diagram) occupies `100vw × 100vh` and is directly interactive upon page load.
+   - The interactive visualization (3D WebGL globe, 2D simulation canvas, or interactive diagram) occupies `100vw × 100dvh` and is directly interactive upon page load.
    - UI elements float cleanly above the canvas as lightweight, non-intrusive frosted glass HUD panels.
 2. **No Settings Bloat:**
    - Never introduce settings modals, preferences sidebars, theme toggles, or multistep onboarding walkthroughs that block the user from interacting with the data.
@@ -494,7 +494,7 @@ All official KMD logotypes and icons are located in `src/design-system/assets`:
 
 When scaffolding or modifying any KMD application, verify compliance against this checklist:
 
-- [ ] Visualization occupies `100vw × 100vh` without scrollbars (`overflow: hidden` on `html, body`).
+- [ ] Visualization occupies `100vw × 100dvh` without scrollbars (`overflow: hidden` on `html, body`).
 - [ ] Defaults to the canonical Light Theme (`#f5f7fb`); if Midnight dark mode is enabled, its selector lives only in the Settings popup and canvas renderers re-read tokens on `ThemeService.mode()` changes.
 - [ ] Top-Left header contains brand pill (`kmd-black-orange.svg` + app name) and compact language selector.
 - [ ] Top-Right header contains single mode/view switcher dropdown.
