@@ -14,7 +14,7 @@
         <img
           class="header__logo-img"
           [src]="resolvedLogoSrc()"
-          [alt]="logoAlt"
+          [alt]="logoAlt()"
           width="40"
           height="16" />
       </span>
@@ -27,7 +27,7 @@
             <span class="header__cta-text">{{ resolvedCta() }}</span>
           </span>
         } @else {
-          <span class="header__app-name">{{ appName }}</span>
+          <span class="header__app-name">{{ appName() }}</span>
         }
       </span>
     </button>

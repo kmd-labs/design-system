@@ -2,10 +2,10 @@ import {
   Component,
   EventEmitter,
   HostListener,
-  Input,
   Output,
   computed,
   inject,
+  input,
   signal
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -41,40 +41,44 @@ export class BrandComponent {
     provisionFavicon();
   }
 
-  @Input() appName?: string;
-  @Input() cta?: string;
-  @Input() lang?: 'en' | 'pl' | 'es';
-  @Input() logoSrc?: string;
-  @Input() logoSrcDark?: string;
-  @Input() logoAlt = 'KMD';
-  @Input() expanded?: boolean;
-  @Input() popupOpen?: boolean;
+  // Signal inputs so the computed() values below re-evaluate when bindings change
+  // (e.g. `lang` after a language switch). Plain @Input() fields are not tracked.
+  readonly appName = input<string | undefined>();
+  readonly cta = input<string | undefined>();
+  readonly lang = input<'en' | 'pl' | 'es' | undefined>();
+  readonly logoSrc = input<string | undefined>();
+  readonly logoSrcDark = input<string | undefined>();
+  readonly logoAlt = input<string>('KMD');
+  readonly expanded = input<boolean | undefined>();
+  readonly popupOpen = input<boolean | undefined>();
 
   @Output() readonly btnClick = new EventEmitter<MouseEvent>();
 
   readonly ctaIcon = Handshake;
   readonly resolvedLogoSrc = computed<string>(() =>
     this.theme.isDark()
-      ? (this.logoSrcDark ?? this.theme.logoSrc())
-      : (this.logoSrc ?? this.theme.logoSrc())
+      ? (this.logoSrcDark() ?? this.theme.logoSrc())
+      : (this.logoSrc() ?? this.theme.logoSrc())
   );
 
   private readonly hovered = signal(false);
   private readonly mobileExpanded = signal(false);
 
   readonly isPopupOpen = computed<boolean>(() => {
-    if (typeof this.popupOpen === 'boolean') return this.popupOpen;
+    const popupOpen = this.popupOpen();
+    if (typeof popupOpen === 'boolean') return popupOpen;
     return Boolean(this.popup && this.popup.config() !== null);
   });
 
   readonly isCtaVisible = computed<boolean>(() => {
     if (this.isPopupOpen()) return true;
-    return !this.appName;
+    return !this.appName();
   });
 
   readonly resolvedLang = computed<'en' | 'pl' | 'es'>(() => {
-    if (this.lang && (this.lang === 'en' || this.lang === 'pl' || this.lang === 'es')) {
-      return this.lang;
+    const lang = this.lang();
+    if (lang === 'en' || lang === 'pl' || lang === 'es') {
+      return lang;
     }
     const serviceLang = this.about?.currentLang();
     if (serviceLang && (serviceLang === 'en' || serviceLang === 'pl' || serviceLang === 'es')) {
@@ -90,13 +94,15 @@ export class BrandComponent {
   });
 
   readonly resolvedCta = computed<string>(() => {
-    if (this.cta) return this.cta;
+    const cta = this.cta();
+    if (cta) return cta;
     const dict = ABOUT_DICTS[this.resolvedLang()] ?? ABOUT_DICTS.en;
     return dict.cta ?? 'Open to new projects';
   });
 
   readonly isExpanded = computed<boolean>(() => {
-    if (typeof this.expanded === 'boolean') return this.expanded;
+    const expanded = this.expanded();
+    if (typeof expanded === 'boolean') return expanded;
     if (this.isPopupOpen()) return true;
     if (this.bp.mobileLandscape()) return true;
     if (!this.bp.mobile()) return true;
@@ -108,7 +114,7 @@ export class BrandComponent {
     if (this.isCtaVisible()) {
       return `${dict.openAbout} – ${this.resolvedCta()}`;
     }
-    return `${dict.openAbout} – ${this.appName ?? 'KMD'}`;
+    return `${dict.openAbout} – ${this.appName() ?? 'KMD'}`;
   });
 
   onHover(entering: boolean): void {
